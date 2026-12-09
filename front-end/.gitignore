@@ -26,4 +26,3 @@ dist-ssr
 # Environnement (secrets)
 .env
 .env.*
-!.env.example
