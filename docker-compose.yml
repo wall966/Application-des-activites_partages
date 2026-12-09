@@ -1,0 +1,15 @@
+services:
+  frontend:
+    build: ./front-end
+    ports:
+      - "5173:5173"
+    env_file:
+      - path: ./front-end/.env
+        required: false
+    volumes:
+      - ./front-end:/app
+      - /app/node_modules # garde les node_modules du conteneur
+    environment:
+      - CHOKIDAR_USEPOLLING=true # rechargement à chaud fiable sous Windows
+
+  # backend (Laravel) et db (PostgreSQL) : à ajouter par l'équipe back
