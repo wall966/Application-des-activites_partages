@@ -11,6 +11,7 @@ services:
       - /app/node_modules # garde les node_modules du conteneur
     environment:
       - CHOKIDAR_USEPOLLING=true # rechargement à chaud fiable sous Windows
+      - VITE_API_URL=http://localhost:8000 # appelé depuis le navigateur, donc localhost
     depends_on:
       - backend
 

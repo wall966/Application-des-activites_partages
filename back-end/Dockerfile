@@ -8,8 +8,15 @@ RUN docker-php-ext-configure gd --with-jpeg --with-webp \
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && chmod +x /usr/local/bin/entrypoint.sh
+
 WORKDIR /var/www/html
 
 EXPOSE 8000
 
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+ENTRYPOINT ["entrypoint.sh"]
+
+# php -S plutôt que "artisan serve" : artisan serve relit back-end/.env et ignorerait
+# les variables DB_* / MAIL_* imposées par docker-compose.yml
+CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
