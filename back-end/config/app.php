@@ -67,6 +67,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // Version des CGU acceptée à l'inscription (à changer à chaque nouvelle version des CGU)
+    'terms_version' => env('TERMS_VERSION', '2026-12'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
