@@ -53,6 +53,27 @@ class AuthTest extends TestCase
             ->assertJsonValidationErrors(['accept_terms']);
     }
 
+    public function test_marketing_non_coche_par_defaut(): void
+    {
+        $this->postJson('/api/register', $this->inscription())->assertCreated();
+
+        $this->assertNull(User::firstWhere('email', 'alice@example.test')->marketing_consent_at);
+    }
+
+    public function test_marketing_coche_enregistre_la_date_du_consentement(): void
+    {
+        $this->postJson('/api/register', $this->inscription(['accept_marketing' => true]))->assertCreated();
+
+        $this->assertNotNull(User::firstWhere('email', 'alice@example.test')->marketing_consent_at);
+    }
+
+    public function test_inscription_refusee_si_date_pas_au_format_aaaa_mm_jj(): void
+    {
+        $this->postJson('/api/register', $this->inscription(['birthdate' => '10/04/1995']))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['birthdate']);
+    }
+
     public function test_inscription_refusee_si_email_deja_pris(): void
     {
         User::factory()->create(['email' => 'alice@example.test']);

@@ -26,6 +26,7 @@ class AuthController extends Controller
             'birthdate' => $request->birthdate,
             'terms_accepted_at' => now(),
             'terms_version' => config('app.terms_version'),
+            'marketing_consent_at' => $request->boolean('accept_marketing') ? now() : null,
         ]);
 
         return response()->json([
