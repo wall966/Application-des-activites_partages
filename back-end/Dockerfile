@@ -18,5 +18,9 @@ EXPOSE 8000
 ENTRYPOINT ["entrypoint.sh"]
 
 # php -S plutôt que "artisan serve" : artisan serve relit back-end/.env et ignorerait
-# les variables DB_* / MAIL_* imposées par docker-compose.yml
-CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
+# les variables DB_* / MAIL_* imposées par docker-compose.yml.
+# server.php (fourni par Laravel) sert les fichiers de public/ et envoie tout le reste à index.php,
+# même les URL avec un point (ex. /api/users.json). 4 workers pour traiter plusieurs requêtes en parallèle.
+# server.php cherche index.php dans le dossier courant : on se place donc dans public/ (comme artisan serve).
+ENV PHP_CLI_SERVER_WORKERS=4
+CMD ["sh", "-c", "cd public && exec php -S 0.0.0.0:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"]
