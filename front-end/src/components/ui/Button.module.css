@@ -3,19 +3,29 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  min-height: 2.5rem;
   padding: var(--space-2) var(--space-4);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   font: inherit;
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.button:disabled {
+.button:disabled,
+.button[aria-disabled='true'] {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+.block {
+  width: 100%;
+}
+
+/* Action principale : terracotta */
 .primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -25,13 +35,42 @@
   background: var(--color-primary-hover);
 }
 
+/* Action secondaire : ciel (ex. Suivre) */
 .secondary {
-  background: transparent;
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.secondary:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+/* Discrète : contour */
+.ghost {
+  background: var(--color-surface);
   border-color: var(--color-border);
   color: var(--color-text);
 }
 
+.ghost:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+/* Sur fond terracotta (bandeau) */
+.onPrimary {
+  background: #ffffff;
+  color: var(--terracotta-dark);
+}
+
+.onPrimary:hover:not(:disabled) {
+  background: var(--terracotta-light);
+}
+
 .danger {
   background: var(--color-danger);
-  color: var(--color-on-primary);
+  color: #ffffff;
+}
+
+.danger:hover:not(:disabled) {
+  filter: brightness(0.92);
 }

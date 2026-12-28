@@ -1,28 +1,265 @@
+/* ---------- Header ---------- */
+
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
 
-.nav {
+.headerInner {
   display: flex;
+  align-items: center;
   gap: var(--space-4);
   max-width: var(--content-max-width);
+  height: var(--header-height);
   margin: 0 auto;
-  padding: var(--space-3) var(--space-4);
+  padding: 0 var(--space-4);
 }
 
-.link {
-  color: var(--color-text-muted);
+.brand {
+  display: inline-flex;
+  margin-right: var(--space-4);
   text-decoration: none;
 }
 
-.active {
-  color: var(--color-primary);
+.desktopNav,
+.search,
+.publish,
+.desktopAvatar {
+  display: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--color-text);
+}
+
+.active,
+.active:hover {
+  background: var(--terracotta-light);
+  color: var(--terracotta-dark);
   font-weight: var(--font-weight-bold);
 }
 
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.searchInput {
+  width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.publish {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.publish:hover {
+  background: var(--color-primary-hover);
+}
+
+.desktopAvatar {
+  border-radius: var(--radius-full);
+}
+
+.iconActions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.iconButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  background: var(--terracotta-light);
+  color: var(--terracotta-dark);
+}
+
+.iconButton .badge {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+}
+
+/* ---------- Contenu ---------- */
+
 .main {
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-4);
+  /* laisse la place à la barre de navigation du bas sur mobile */
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + var(--space-4));
+}
+
+/* ---------- Barre du bas (mobile) ---------- */
+
+.bottomNav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  /* iPhone : on laisse la place à la barre d'accueil du système */
+  height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  padding: 0 var(--space-2) env(safe-area-inset-bottom);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.bottomLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Le libellé n'est affiché que sur l'onglet actif, comme sur la maquette */
+.bottomLabel {
+  display: none;
+}
+
+.bottomActive {
+  background: var(--terracotta-light);
+  color: var(--terracotta-dark);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.bottomActive .bottomLabel {
+  display: inline;
+}
+
+.bottomPublish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.bottomPublish:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ---------- Très petits écrans (moins de 360px) ---------- */
+
+@media (max-width: 359px) {
+  .headerInner {
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+  }
+
+  .brand {
+    margin-right: 0;
+  }
+
+  .iconButton {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .bottomLink {
+    padding: var(--space-2);
+  }
+}
+
+/* ---------- Tablette (768px et plus) ---------- */
+
+@media (min-width: 768px) {
+  .desktopNav {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .iconActions {
+    gap: var(--space-3);
+  }
+
+  /* la cloche est déjà dans le menu « Notifications » */
+  .bell {
+    display: none;
+  }
+
+  .publish,
+  .desktopAvatar {
+    display: inline-flex;
+  }
+
+  .bottomNav {
+    display: none;
+  }
+
+  .main {
+    padding-bottom: var(--space-12);
+  }
+}
+
+/* ---------- Desktop (1024px et plus) ---------- */
+
+@media (min-width: 1024px) {
+  .desktopNav {
+    gap: var(--space-2);
+  }
+
+  .search {
+    display: block;
+    flex: 1;
+    max-width: 22rem;
+    margin-left: auto;
+  }
+
+  .iconActions {
+    display: none;
+  }
 }

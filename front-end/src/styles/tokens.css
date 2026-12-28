@@ -1,49 +1,61 @@
 /*
  * Design tokens.
- * Couleurs : charte validée. Typo, espacements et formes : encore provisoires.
+ * Couleurs : charte validée (nouvelle palette, décembre 2026). Typo, espacements et formes : encore provisoires.
  * Dans les composants, utiliser les rôles (--color-*), pas la palette directement.
  */
 :root {
   /* Palette */
-  --blue: #4a6fc7;
-  --blue-hover: #3a5ba8;
-  --teal: #50c5b7;
-  --green: #9cec5b;
-  --yellow: #f0f465;
-  --grape: #533a71;
+  --terracotta: #b5482a;
+  --terracotta-dark: #963a21; /* survol, dérivé du terracotta */
+  --sky: #a9d3e6;
+  --ochre: #d9a23b;
+  --cream: #f5f1ea;
+  --navy: #1c2333;
+  /* Teintes claires dérivées (fonds de pastilles, photos, état actif) */
+  --terracotta-light: #f8e3dc;
+  --sky-light: #e9f4f9;
+  --ochre-light: #f8ecd2;
 
   /* Rôles */
-  --color-bg: #f4f7fc;
+  --color-bg: var(--cream);
   --color-surface: #ffffff;
-  --color-border: #dce3f2;
+  --color-border: #e3dcd0;
 
-  --color-text: #1f1830;
-  --color-text-muted: #5a6278;
+  --color-text: var(--navy);
+  --color-text-muted: #5b6170;
 
-  --color-primary: var(--blue);
-  --color-primary-hover: var(--blue-hover);
+  --color-primary: var(--terracotta);
+  --color-primary-hover: var(--terracotta-dark);
   --color-on-primary: #ffffff;
 
-  --color-secondary: var(--teal);
-  --color-on-secondary: #1f1830;
+  --color-secondary: var(--sky);
+  --color-on-secondary: var(--navy);
 
-  --color-highlight: var(--yellow);
-  --color-badge: var(--green);
-  --color-heading: var(--grape);
+  --color-highlight: var(--ochre);
+  --color-on-highlight: var(--navy);
+  --color-heading: var(--navy);
 
-  /* Liens : bleu foncé, car le bleu primaire sur --color-bg est juste sous 4.5:1 */
-  --color-link: var(--blue-hover);
+  /* Liens : terracotta sur crème = 4.75:1 (AA OK) */
+  --color-link: var(--terracotta);
+
+  /*
+   * Ciel et ocre ne sont pas lisibles en texte sur fond clair (1.4:1 et 2:1) :
+   * les utiliser en fond, avec du texte navy dessus.
+   */
 
   /* États (hors charte, provisoires) */
   --color-danger: #c62828;
   --color-success: #2e7d32;
 
   /* Typographie */
-  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-brand: 'Fredoka', 'Inter Variable', system-ui, sans-serif; /* nom de l'app uniquement */
+  --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.25rem;
   --font-weight-regular: 400;
   --font-weight-bold: 600;
   --line-height: 1.5;
@@ -53,15 +65,23 @@
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
 
   /* Formes */
   --radius-sm: 4px;
   --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-full: 999px;
   --shadow-card: 0 1px 3px rgb(0 0 0 / 0.08);
 
   /* Layout */
-  --content-max-width: 640px;
+  --content-max-width: 1240px;
+  --header-height: 4rem;
+  --bottom-nav-height: 4.5rem;
+  /* Points de rupture (pour mémoire : les media queries n'acceptent pas les variables) :
+     mobile < 768px, desktop >= 768px */
 }

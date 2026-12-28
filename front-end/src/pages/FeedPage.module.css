@@ -1,0 +1,197 @@
+/* ---------- Filtres dans le bandeau ---------- */
+
+.chips {
+  display: flex;
+  gap: var(--space-2);
+  /* défilement horizontal sur petit écran, sans barre visible */
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--space-4));
+  padding: 0 var(--space-4);
+}
+
+.chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--terracotta-dark);
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: #ffffff;
+  color: var(--terracotta-dark);
+  font-weight: var(--font-weight-bold);
+}
+
+.chip:focus-visible {
+  outline-color: #ffffff;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.sky {
+  background: var(--sky);
+}
+
+.ochre {
+  background: var(--ochre);
+}
+
+.white {
+  background: #ffffff;
+}
+
+.peach {
+  background: var(--terracotta-light);
+}
+
+.chip[aria-pressed='true'] .white {
+  background: var(--navy);
+}
+
+.count {
+  display: none;
+  font-size: var(--font-size-xs);
+  opacity: 0.85;
+}
+
+/* ---------- Contenu ---------- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: var(--content-max-width);
+  margin: calc(-1 * var(--space-8)) auto 0;
+  padding: 0 var(--space-4);
+}
+
+.suggestions {
+  display: grid;
+  /* ~ 1,2 carte visible sur téléphone pour montrer qu'on peut faire défiler */
+  grid-auto-columns: min(17rem, 80%);
+  grid-auto-flow: column;
+  gap: var(--space-4);
+  margin: 0 calc(-1 * var(--space-4));
+  padding: 0 var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-4);
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.suggestions > li {
+  scroll-snap-align: start;
+}
+
+.weekPassion {
+  display: none;
+}
+
+.feedHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.feedTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.sort {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.sortButton {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.sortButton[aria-pressed='true'] {
+  background: var(--sky-light);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.posts {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.empty {
+  padding: var(--space-8) var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ---------- 600px et plus : 2 colonnes de posts ---------- */
+
+@media (min-width: 600px) {
+  .posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* ---------- Tablette et desktop (768px et plus) ---------- */
+
+@media (min-width: 768px) {
+  .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .count {
+    display: inline;
+  }
+
+  .suggestions {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: visible;
+  }
+
+  .weekPassion {
+    display: block;
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+
+  .weekLabel {
+    margin: 0;
+    font-size: var(--font-size-xs);
+  }
+
+  .weekName {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+  }
+
+}

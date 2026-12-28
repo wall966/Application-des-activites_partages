@@ -1,0 +1,97 @@
+.bio {
+  max-width: 40rem;
+  margin: 0 0 var(--space-4);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0 0 var(--space-5);
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats dt {
+  font-size: var(--font-size-xs);
+  opacity: 0.9;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Le bouton ⋯ en blanc sur le bandeau */
+.menu > div > button {
+  background: var(--terracotta-dark);
+  color: #ffffff;
+}
+
+.menu > div > button:hover,
+.menu > div > button[aria-expanded='true'] {
+  background: #ffffff;
+  color: var(--terracotta-dark);
+}
+
+.group + .group {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.groupTitle {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tagItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.common {
+  color: var(--terracotta-dark);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-lg);
+}
+
+.posts {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

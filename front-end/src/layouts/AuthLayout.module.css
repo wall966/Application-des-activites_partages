@@ -1,0 +1,113 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- Bandeau de marque ---------- */
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-4) var(--space-12);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.logo {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background: #ffffff;
+  text-decoration: none;
+}
+
+.tagline {
+  max-width: 26rem;
+  margin: 0;
+  font-size: clamp(1.375rem, 1rem + 2vw, var(--font-size-2xl));
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.passions {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passions li {
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--terracotta-dark);
+  font-size: var(--font-size-sm);
+}
+
+.passions li:first-child {
+  background: #ffffff;
+  color: var(--terracotta-dark);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Formulaire ---------- */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: calc(-1 * var(--space-8));
+  padding: 0 var(--space-4) var(--space-8);
+}
+
+.card {
+  width: 100%;
+  max-width: 28rem;
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.legal {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.legal a {
+  color: inherit;
+}
+
+/* ---------- Desktop : deux colonnes ---------- */
+
+@media (min-width: 900px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .brand {
+    justify-content: center;
+    gap: var(--space-6);
+    padding: var(--space-12);
+  }
+
+  .passions {
+    display: flex;
+  }
+
+  .main {
+    justify-content: center;
+    margin-top: 0;
+    padding: var(--space-8);
+  }
+
+  .card {
+    padding: var(--space-8);
+  }
+}
