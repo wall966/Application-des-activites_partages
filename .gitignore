@@ -1,5 +1,7 @@
 .env
 .env.*
+!/.env.example
+!/back-end/.env.example
 .DS_Store
 .idea
 .vscode/*
